@@ -249,13 +249,13 @@ function renderStudentInterface() {
           </div>
           
           <div class="nav-menu">
-            <button class="btn btn-secondary" onclick="showClubs()">📚 ชมรม</button>
+            <button class="btn btn-secondary" onclick="showClubs()">📚 ชุมนุม</button>
             <button class="btn btn-secondary" onclick="showProfile()">👤 โปรไฟล์</button>
             <button class="btn btn-danger" onclick="logout()">ออกจากระบบ</button>
           </div>
 
           <div class="nav-menu mobile" id="mobileMenu">
-            <button class="btn btn-secondary" style="width: 100%;" onclick="showClubs(); toggleMobileMenu();">📚 ชมรม</button>
+            <button class="btn btn-secondary" style="width: 100%;" onclick="showClubs(); toggleMobileMenu();">📚 ชุมนุม</button>
             <button class="btn btn-secondary" style="width: 100%;" onclick="showProfile(); toggleMobileMenu();">👤 โปรไฟล์</button>
             <button class="btn btn-danger" style="width: 100%;" onclick="logout()">ออกจากระบบ</button>
           </div>
@@ -270,7 +270,7 @@ function renderStudentInterface() {
     
     <div class="modal" id="clubModal">
       <div class="modal-content">
-        <h2>สมัครเข้าชมรม</h2>
+        <h2>สมัครเข้าชุมนุม</h2>
         <form id="joinClubForm" onsubmit="handleJoinClub(event)">
           <input type="hidden" id="modalClubName">
           
@@ -312,7 +312,7 @@ function renderStudentInterface() {
 function renderClubsList() {
   const clubs = allData.filter(item => item.type === 'club');
   
-  // ดึงชมรมทั้งหมดที่นักเรียนคนนี้สมัครแล้ว
+  // ดึงชุมนุมทั้งหมดที่นักเรียนคนนี้สมัครแล้ว
   const myClubs = allData.filter(item => 
     item.type === 'registration' && 
     item.registration_student_id === currentUser.student_id
@@ -423,14 +423,14 @@ function renderClubsList() {
          <h2>ยินดีต้อนรับ, ${currentUser.first_name} 👋</h2>
          ${myClubs.length > 0 
             ? `<div style="background:#e0e7ff; color:#4338ca; padding:15px; border-radius:10px; margin-top:10px;">
-                 คุณได้สมัคร <strong>${myClubs.length}</strong> ชมรม
+                 คุณได้สมัคร <strong>${myClubs.length}</strong> ชุมนุม
                </div>`
-            : `<p style="color:#666;">เลือกสมัครชมรมที่คุณสนใจด้านล่างนี้</p>`
+            : `<p style="color:#666;">เลือกสมัครชุมนุมที่คุณสนใจด้านล่างนี้</p>`
          }
       </div>
 
       ${clubs.length === 0 
-         ? '<p>ยังไม่มีชมรมเปิดรับสมัคร</p>' 
+         ? '<p>ยังไม่มีชุมนุมเปิดรับสมัคร</p>' 
          : `<div class="club-grid">
               ${clubs.map(club => {
                   const currentMembers = allData.filter(item => 
@@ -507,9 +507,9 @@ function renderProfile() {
         <button class="btn btn-secondary" onclick="showChangePassword()">🔒 เปลี่ยนรหัสผ่าน</button>
       </div>
       
-      <h3 style="color: #667eea; margin-bottom: 15px;">ชมรมที่สมัคร</h3>
+      <h3 style="color: #667eea; margin-bottom: 15px;">ชุมนุมที่สมัคร</h3>
       ${registrations.length === 0 
-        ? '<p style="color: #999; text-align: center; padding: 30px;">คุณยังไม่ได้สมัครชมรมใดๆ</p>'
+        ? '<p style="color: #999; text-align: center; padding: 30px;">คุณยังไม่ได้สมัครชุมนุมใดๆ</p>'
         : registrations.map(reg => `
             <div class="member-item">
               <div class="member-info">
@@ -574,7 +574,7 @@ function renderAdminInterface() {
             👥 จัดการสมาชิก
         </button>
         <button id="tab-clubs" onclick="switchAdminTab('clubs')" style="${inactiveStyle}">
-            📚 จัดการชมรม
+            📚 จัดการชุมนุม
         </button>
       </div>
 
@@ -620,15 +620,15 @@ function renderClubsManagement() {
   return `
     <div class="admin-section">
       <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 15px;">
-        <h2>จัดการชมรม (${clubs.length} ชมรม)</h2>
+        <h2>จัดการชุมนุม (${clubs.length} ชุมนุม)</h2>
         <div style="display: flex; gap: 10px; flex-wrap: wrap;">
           <button class="btn btn-success" onclick="exportClubData()">📥 Export รวม</button>
-          <button class="btn btn-primary" onclick="showAddClubModal()">➕ เพิ่มชมรม</button>
+          <button class="btn btn-primary" onclick="showAddClubModal()">➕ เพิ่มชุมนุม</button>
         </div>
       </div>
 
       ${clubs.length === 0
-        ? '<div class="empty-state"><div class="empty-state-icon">📚</div><h3>ยังไม่มีชมรม</h3></div>'
+        ? '<div class="empty-state"><div class="empty-state-icon">📚</div><h3>ยังไม่มีชุมนุม</h3></div>'
         : `<div class="club-list">
             ${clubs.map(club => {
               const registrations = allData.filter(item => item.type === 'registration' && item.registration_club === club.club_name);
@@ -659,15 +659,15 @@ function renderClubsManagement() {
 
     <div class="modal" id="addClubModal">
       <div class="modal-content">
-        <h2>เพิ่มชมรมใหม่</h2>
+        <h2>เพิ่มชุมนุมใหม่</h2>
         <form id="addClubForm" onsubmit="handleAddClub(event)">
           <div class="form-group">
-            <label>ชื่อชมรม</label>
-            <input type="text" id="clubName" required placeholder="เช่น ชมรมหุ่นยนต์">
+            <label>ชื่อชุมนุม</label>
+            <input type="text" id="clubName" required placeholder="เช่น ชุมนุมหุ่นยนต์">
           </div>
           
           <div class="form-group">
-            <label>รูปภาพปกชมรม (อัปโหลดจากเครื่อง)</label>
+            <label>รูปภาพปกชุมนุม (อัปโหลดจากเครื่อง)</label>
             <input type="file" id="clubImageFile" accept="image/*" style="padding: 10px; border: 1px dashed #ccc; width: 100%;">
             <small style="color:#999;">*แนะนำรูปแนวนอน (ระบบจะย่อรูปให้อัตโนมัติ)</small>
           </div>
@@ -728,7 +728,7 @@ async function handleAddClub(event) {
   // ----------------------
 
   if (allData.some(item => item.type === 'club' && item.club_name === name)) {
-    showToast('❌ ชื่อชมรมซ้ำ', 'error');
+    showToast('❌ ชื่อชุมนุมซ้ำ', 'error');
     btn.innerHTML = originalText;
     btn.disabled = false;
     return;
@@ -747,7 +747,7 @@ async function handleAddClub(event) {
   try {
     btn.innerHTML = '⏳ กำลังบันทึก...';
     await dbRef.child(clubId).set(newClub);
-    showToast('✅ เพิ่มชมรมสำเร็จ', 'success');
+    showToast('✅ เพิ่มชุมนุมสำเร็จ', 'success');
     closeAddClubModal();
     document.getElementById('addClubForm').reset();
   } catch (error) {
@@ -766,7 +766,7 @@ function exportSingleClub(clubName) {
   );
 
   if (registrations.length === 0) {
-    showToast(`ชมรม "${clubName}" ยังไม่มีสมาชิก`, 'error');
+    showToast(`ชุมนุม "${clubName}" ยังไม่มีสมาชิก`, 'error');
     return;
   }
 
@@ -971,7 +971,7 @@ async function handleJoinClub(event) {
   );
 
   if (existingReg) {
-    showToast('คุณได้สมัครชมรมนี้แล้ว', 'error');
+    showToast('คุณได้สมัครชุมนุมนี้แล้ว', 'error');
     btn.innerHTML = originalText;
     btn.disabled = false;
     return;
@@ -984,7 +984,7 @@ async function handleJoinClub(event) {
   ).length;
 
   if (currentMembers >= club.max_members) {
-    showToast('ชมรมนี้เต็มแล้ว', 'error');
+    showToast('ชุมนุมนี้เต็มแล้ว', 'error');
     btn.innerHTML = originalText;
     btn.disabled = false;
     return;
@@ -1005,10 +1005,10 @@ async function handleJoinClub(event) {
 
   if (result.isOk) {
     closeModal();
-    showToast('สมัครชมรมสำเร็จ! 🎉', 'success');
+    showToast('สมัครชุมนุมสำเร็จ! 🎉', 'success');
     confetti({ particleCount: 100, spread: 70, origin: { y: 0.6 } });
   } else {
-    showToast('เกิดข้อผิดพลาดในการสมัครชมรม', 'error');
+    showToast('เกิดข้อผิดพลาดในการสมัครชุมนุม', 'error');
     btn.innerHTML = originalText;
     btn.disabled = false;
   }
@@ -1117,7 +1117,7 @@ function switchAdminTab(tab) {
     if(btnClubs) btnClubs.style.cssText = inactiveStyle;
     content.innerHTML = renderMembersManagement();
   } else if (tab === 'clubs') {
-    // เลือกแท็บชมรม
+    // เลือกแท็บชุมนุม
     if(btnMembers) btnMembers.style.cssText = inactiveStyle;
     if(btnClubs) btnClubs.style.cssText = activeStyle;
     content.innerHTML = renderClubsManagement();
@@ -1159,7 +1159,7 @@ async function deleteMember(memberId, memberName) {
   const member = allData.find(item => item.id === memberId);
   if (!member) return;
 
-  // 2. หา "ประวัติการสมัครชมรม" ของนักเรียนคนนี้ (เพื่อลบออกด้วย)
+  // 2. หา "ประวัติการสมัครชุมนุม" ของนักเรียนคนนี้ (เพื่อลบออกด้วย)
   const userRegistrations = allData.filter(item => 
     item.type === 'registration' && 
     item.registration_student_id === member.student_id
@@ -1196,7 +1196,7 @@ async function deleteClub(clubId, clubName) {
   confirmDelete.style.background = '#fff3cd';
   confirmDelete.style.borderLeft = '5px solid #ffc107';
   confirmDelete.innerHTML = `
-    <div style="margin-bottom: 10px;">ต้องการลบชมรม "${clubName}" ใช่หรือไม่?</div>
+    <div style="margin-bottom: 10px;">ต้องการลบชุมนุม "${clubName}" ใช่หรือไม่?</div>
     <div style="display: flex; gap: 10px;">
       <button class="btn btn-danger" onclick="confirmDeleteClub('${clubId}')">ยืนยัน</button>
       <button class="btn btn-secondary" onclick="this.parentElement.parentElement.remove()">ยกเลิก</button>
@@ -1211,10 +1211,10 @@ async function confirmDeleteClub(clubId) {
   if (!club) return;
   const result = await window.dataSdk.delete(club);
   if (result.isOk) {
-    showToast('ลบชมรมสำเร็จ', 'success');
+    showToast('ลบชุมนุมสำเร็จ', 'success');
     document.querySelectorAll('.toast').forEach(t => t.remove());
   } else {
-    showToast('เกิดข้อผิดพลาดในการลบชมรม', 'error');
+    showToast('เกิดข้อผิดพลาดในการลบชุมนุม', 'error');
   }
 }
 
@@ -1232,7 +1232,7 @@ function viewClubMembers(clubName) {
     return { ...reg, user };
   });
 
-  document.getElementById('viewMembersTitle').textContent = `สมาชิกชมรม ${clubName}`;
+  document.getElementById('viewMembersTitle').textContent = `สมาชิกชุมนุม ${clubName}`;
   
   const listHTML = members.length === 0
     ? '<p style="text-align: center; color: #999; padding: 20px;">ยังไม่มีสมาชิก</p>'
@@ -1276,11 +1276,11 @@ function exportMembers() {
 function exportClubData() {
   const clubs = allData.filter(item => item.type === 'club');
   if (clubs.length === 0) {
-    showToast('ไม่มีข้อมูลชมรมให้ Export', 'error');
+    showToast('ไม่มีข้อมูลชุมนุมให้ Export', 'error');
     return;
   }
   let csv = '\ufeff'; 
-  csv += 'ชื่อชมรม,ชื่อ-นามสกุล,เลขประจำตัวนักเรียน,ชั้น,ห้อง,เลขที่\n'; // เพิ่มหัวข้อ "ห้อง"
+  csv += 'ชื่อชุมนุมุม,ชื่อ-นามสกุล,เลขประจำตัวนักเรียน,ชั้น,ห้อง,เลขที่\n'; // เพิ่มหัวข้อ "ห้อง"
   clubs.forEach(club => {
     const registrations = allData.filter(item => 
       item.type === 'registration' && 
@@ -1303,7 +1303,7 @@ function exportClubData() {
   const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
   const link = document.createElement('a');
   link.href = URL.createObjectURL(blob);
-  link.download = `รายชื่อตามชมรม_${new Date().toLocaleDateString('th-TH')}.csv`;
+  link.download = `รายชื่อตามชุมนุมุม_${new Date().toLocaleDateString('th-TH')}.csv`;
   link.click();
   showToast('Export ข้อมูลสำเร็จ! 📥', 'success');
 }
